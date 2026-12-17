@@ -31,6 +31,10 @@
 #include "lite/backends/xpu/target_wrapper.h"
 #endif  // LITE_WITH_XPU
 
+#ifdef LITE_WITH_NPU
+#include "lite/backends/npu/target_wrapper.h"
+#endif  // LITE_WITH_NPU
+
 #ifdef LITE_WITH_METAL
 #include "lite/backends/metal/metal_buffer.h"
 #include "lite/backends/metal/metal_image.h"
@@ -84,6 +88,11 @@ void CopySync(void* dst, const void* src, size_t size, IoDirection dir) {
 #ifdef LITE_WITH_XPU
     case TARGET(kXPU):
       TargetWrapperXPU::MemcpySync(dst, src, size, dir);
+      break;
+#endif
+#ifdef LITE_WITH_NPU
+    case TARGET(kNPU):
+      TargetWrapperNPU::MemcpySync(dst, src, size, dir);
       break;
 #endif
     default:

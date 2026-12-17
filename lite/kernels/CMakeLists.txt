@@ -92,6 +92,7 @@ add_subdirectory(arm)
 add_subdirectory(x86)
 add_subdirectory(opencl)
 add_subdirectory(xpu)
+add_subdirectory(npu)
 add_subdirectory(metal)
 add_subdirectory(nnadapter)
 

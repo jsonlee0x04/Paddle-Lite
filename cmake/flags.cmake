@@ -138,6 +138,12 @@ if((CMAKE_CXX_COMPILER_ID STREQUAL "GNU") AND (CMAKE_CXX_COMPILER_VERSION VERSIO
   list(APPEND COMMON_FLAGS "-Wno-error=deprecated-copy") # Warning in Eigen
 endif()
 
+if((CMAKE_CXX_COMPILER_ID STREQUAL "GNU") AND (CMAKE_CXX_COMPILER_VERSION VERSION_GREATER_EQUAL 12))
+  # GCC 12/13: xbyak Operand casts and some host kernels trip -Warray-bounds under -Werror.
+  list(APPEND COMMON_FLAGS "-Wno-error=array-bounds" "-Wno-array-bounds"
+       "-Wno-error=stringop-overflow" "-Wno-error=dangling-pointer")
+endif()
+
 set(GPU_COMMON_FLAGS
     -fPIC
     -fno-omit-frame-pointer

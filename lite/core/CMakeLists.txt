@@ -57,8 +57,13 @@ if (LITE_WITH_ARM_DNN_LIBRARY)
   set(ARM_DEPS arm_dnn_library)
 endif ()
 
+set(NPU_CORE_DEPS "")
+if (LITE_WITH_NPU)
+  set(NPU_CORE_DEPS target_wrapper_npu)
+endif ()
+
 lite_cc_library(core SRCS ${CORE_SRC}
-  DEPS target_wrapper_host fbs_headers ${CORE_DEPS}
+  DEPS target_wrapper_host fbs_headers ${CORE_DEPS} ${NPU_CORE_DEPS}
   ARM_DEPS ${ARM_DEPS}
   X86_DEPS eigen3
   XPU_DEPS target_wrapper_xpu

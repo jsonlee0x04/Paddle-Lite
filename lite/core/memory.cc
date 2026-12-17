@@ -44,6 +44,11 @@ void* TargetMalloc(TargetType target, size_t size) {
         data = TargetWrapperXPU::Malloc(size);
         break;
 #endif  // LITE_WITH_XPU
+#ifdef LITE_WITH_NPU
+      case TargetType::kNPU:
+        data = TargetWrapperNPU::Malloc(size);
+        break;
+#endif  // LITE_WITH_NPU
 #ifdef LITE_WITH_METAL
       case TargetType::kMetal: {
         data = TargetWrapperMetal::Malloc(size);
@@ -82,6 +87,11 @@ void TargetFree(TargetType target, void* data, std::string free_flag) {
         TargetWrapperXPU::Free(data);
         break;
 #endif  // LITE_WITH_XPU
+#ifdef LITE_WITH_NPU
+      case TargetType::kNPU:
+        TargetWrapperNPU::Free(data);
+        break;
+#endif  // LITE_WITH_NPU
 #ifdef LITE_WITH_METAL
       case TargetType::kMetal:
         if (free_flag == "metal_use_image2d_") {
@@ -109,6 +119,11 @@ void TargetCopy(TargetType target, void* dst, const void* src, size_t size) {
 #ifdef LITE_WITH_XPU
     case TargetType::kXPU:
       TargetWrapperXPU::MemcpySync(dst, src, size, IoDirection::HtoD);
+      break;
+#endif
+#ifdef LITE_WITH_NPU
+    case TargetType::kNPU:
+      TargetWrapperNPU::MemcpySync(dst, src, size, IoDirection::HtoD);
       break;
 #endif
 #ifdef LITE_WITH_OPENCL

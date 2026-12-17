@@ -56,6 +56,7 @@ using HostContext = Context<TargetType::kHost>;
 using X86Context = Context<TargetType::kX86>;
 using ARMContext = Context<TargetType::kARM>;
 using XPUContext = Context<TargetType::kXPU>;
+using NPUContext = Context<TargetType::kNPU>;
 using OpenCLContext = Context<TargetType::kOpenCL>;
 using NNAdapterContext = Context<TargetType::kNNAdapter>;
 using MTLContext = Context<TargetType::kMetal>;
@@ -290,6 +291,19 @@ class Context<TargetType::kXPU> {
 };
 #endif
 
+#ifdef LITE_WITH_NPU
+template <>
+class Context<TargetType::kNPU> {
+ public:
+  // NOTE: InitOnce should only be used by ContextScheduler
+  void InitOnce() {}
+
+  void CopySharedTo(NPUContext* /*ctx*/) {}
+
+  std::string name() const { return "NPUContext"; }
+};
+#endif
+
 #ifdef LITE_WITH_ARM
 template <>
 class Context<TargetType::kARM> {
@@ -471,6 +485,12 @@ class ContextScheduler {
             &ctx->As<XPUContext>());
         break;
 #endif
+#ifdef LITE_WITH_NPU
+      case TARGET(kNPU):
+        kernel_contexts_[TargetType::kNPU].As<NPUContext>().CopySharedTo(
+            &ctx->As<NPUContext>());
+        break;
+#endif
 #ifdef LITE_WITH_OPENCL
       case TARGET(kOpenCL):
         kernel_contexts_[TargetType::kOpenCL].As<OpenCLContext>().CopySharedTo(
@@ -523,6 +543,9 @@ class ContextScheduler {
 #endif
 #ifdef LITE_WITH_XPU
     InitContext<TargetType::kXPU, XPUContext>();
+#endif
+#ifdef LITE_WITH_NPU
+    InitContext<TargetType::kNPU, NPUContext>();
 #endif
 #if defined(LITE_ON_MODEL_OPTIMIZE_TOOL) || defined(LITE_WITH_PYTHON) || \
     defined(LITE_WITH_NNADAPTER)

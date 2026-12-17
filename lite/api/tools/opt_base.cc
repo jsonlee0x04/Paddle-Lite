@@ -193,6 +193,12 @@ void OptBase::SetValidPlaces(const std::string& valid_places) {
       valid_places_.emplace_back(Place{TARGET(kX86), PRECISION(kInt64)});
     } else if (target_repr == "xpu") {
       valid_places_.emplace_back(TARGET(kXPU));
+    } else if (target_repr == "npu") {
+      // Project NPU (npu-device / holo). Prefer NPU float, keep host/x86 as
+      // fallback for unsupported ops.
+      valid_places_.emplace_back(Place{TARGET(kNPU), PRECISION(kFloat)});
+      valid_places_.emplace_back(Place{TARGET(kHost), PRECISION(kFloat)});
+      valid_places_.emplace_back(Place{TARGET(kX86), PRECISION(kFloat)});
     } else if (target_repr == "imagination_nna") {
       valid_places_.emplace_back(TARGET(kNNAdapter));
       valid_places_.emplace_back(
